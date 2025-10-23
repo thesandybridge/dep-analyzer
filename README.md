@@ -163,3 +163,7 @@ The pager is automatically disabled when:
 - Output is redirected to a file using `-o/--output`
 - Output is piped to another command
 - Output is less than 30 lines
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

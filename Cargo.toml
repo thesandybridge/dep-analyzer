@@ -2,6 +2,11 @@
 name = "dep-analyzer"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
+description = "A CLI tool for analyzing TypeScript/JavaScript import dependencies and finding legacy code usage"
+repository = "https://github.com/yourusername/dep-analyzer"
+keywords = ["typescript", "javascript", "dependencies", "imports", "analysis"]
+categories = ["command-line-utilities", "development-tools"]
 
 [lib]
 name = "dep_analyzer"
