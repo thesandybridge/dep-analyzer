@@ -104,16 +104,17 @@ pub fn print_table<W: Write>(results: &[ImportAnalysis], show_local: bool, exter
 pub fn print_usage<W: Write>(results: &[UsageResult], pattern: &str, writer: &mut W) -> io::Result<()> {
     if results.is_empty() {
         writeln!(writer, "No external dependencies found for pattern: {}", pattern)?;
-        writeln!(writer, "\nThis means no files outside the pattern are importing from it.")?;
+        writeln!(writer, "\nThis means no files outside the pattern directory are importing from it.")?;
         writeln!(writer, "Safe to delete! ✓")?;
         return Ok(());
     }
 
     writeln!(writer, "=== EXTERNAL DEPENDENCIES ON: {} ===", pattern)?;
-    writeln!(writer, "\nFound {} file{} importing from this path:\n",
+    writeln!(writer, "\nFound {} external file{} importing from this path:",
         results.len(),
         if results.len() == 1 { "" } else { "s" }
     )?;
+    writeln!(writer, "(Files within the pattern directory are excluded)\n")?;
 
     for usage in results {
         let relative_path = usage.file_path

@@ -35,10 +35,14 @@ struct Args {
     #[arg(short, long)]
     output: Option<PathBuf>,
 
-    /// Find external files importing from this pattern (e.g., "~/legacy/**/*")
-    /// Excludes files within the pattern itself to show only external dependencies
+    /// Find external files importing from this pattern (e.g., "~Meetings/legacy/*")
+    /// Pattern must match your actual import syntax (check if you use ~/ or ~ in imports)
     #[arg(long)]
     find_usage: Option<String>,
+
+    /// Enable verbose output for debugging
+    #[arg(short, long)]
+    verbose: bool,
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -54,7 +58,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Handle --find-usage mode
     if let Some(pattern) = args.find_usage {
-        let usage_results = find_external_usage(&results, &pattern)?;
+        let usage_results = find_external_usage(&results, &pattern, args.verbose)?;
 
         if let Some(output_path) = args.output {
             let mut file = fs::File::create(&output_path)?;

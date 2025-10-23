@@ -59,23 +59,33 @@ Before removing legacy code, find what depends on it:
 
 ```bash
 # Find what imports from a specific legacy path
+# IMPORTANT: Pattern must match your actual import syntax!
+# If your imports use ~Meetings (no slash), use:
+dep-analyzer --find-usage "~Meetings/components/details/*"
+
+# If your imports use ~/Meetings (with slash), use:
 dep-analyzer --find-usage "~/Meetings/components/details/*"
 
 # Check multiple legacy paths with wildcards
-dep-analyzer --find-usage "~/legacy/**/*"
+dep-analyzer --find-usage "~legacy/**/*"
 
 # Save findings to file for review
-dep-analyzer --find-usage "~/OldFeature/*" -o cleanup-report.txt
+dep-analyzer --find-usage "~OldFeature/*" -o cleanup-report.txt
 
-# Works with any alias symbol
-dep-analyzer --alias-symbol @ --find-usage "@/old-utils/*"
+# Works with any alias symbol (e.g., @)
+dep-analyzer --alias-symbol @ --find-usage "@old-utils/*"
+
+# Use --verbose to debug pattern matching
+dep-analyzer --find-usage "~Meetings/*" --verbose
 ```
 
 The tool will show:
-- Which files import from the pattern (excluding files within the pattern itself)
+- Which **external** files import from the pattern (files within the pattern directory are automatically excluded)
 - The specific import paths being used
 - Total count of external dependencies
 - Whether it's safe to delete (if no dependencies found)
+
+**Note:** Internal imports (files within the same directory as the pattern) are automatically excluded from results, so you only see files that need to be updated when removing the legacy code.
 
 ## Output Formats
 
@@ -111,19 +121,20 @@ Clean table format showing import counts per file:
 ### Usage Finder
 Shows external dependencies on legacy code:
 ```
-=== EXTERNAL DEPENDENCIES ON: ~/Meetings/components/details/* ===
+=== EXTERNAL DEPENDENCIES ON: ~Meetings/components/details/* ===
 
-Found 3 files importing from this path:
+Found 3 external files importing from this path:
+(Files within the pattern directory are excluded)
 
 📄 src/Dashboard/MeetingsList.tsx
-   • ~/Meetings/components/details/MeetingCard.tsx
-   • ~/Meetings/components/details/helper.ts
+   • ~Meetings/components/details/MeetingCard.tsx
+   • ~Meetings/components/details/helper.ts
 
 📄 src/Calendar/EventView.tsx
-   • ~/Meetings/components/details/MeetingCard.tsx
+   • ~Meetings/components/details/MeetingCard.tsx
 
 📄 src/Reports/index.ts
-   • ~/Meetings/components/details/utils.ts
+   • ~Meetings/components/details/utils.ts
 
 Total: 3 external dependencies
 
@@ -132,9 +143,9 @@ Total: 3 external dependencies
 
 Or if no dependencies found:
 ```
-No external dependencies found for pattern: ~/OldFeature/*
+No external dependencies found for pattern: ~OldFeature/*
 
-This means no files outside the pattern are importing from it.
+This means no files outside the pattern directory are importing from it.
 Safe to delete! ✓
 ```
 
