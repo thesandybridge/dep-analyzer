@@ -91,6 +91,7 @@ impl DependencyAnalyzer {
     }
 
 
+    /// Checks if the current file matches a type specified by the user's config.
     fn is_valid_file(&self, path: &Path) -> bool {
         path.extension()
             .and_then(|ext| ext.to_str())
